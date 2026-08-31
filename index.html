@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pandey Store | Home Delivery</title>
+<meta name="description" content="Pandey Store - Order groceries and daily essentials on WhatsApp.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7f8;color:#222}
+header{background:#0b7a3b;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0002}
+.top{max-width:1100px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{font-size:23px;font-weight:800}.tag{font-size:12px;opacity:.9}
+.cartBtn{margin-left:auto;background:#fff;color:#0b7a3b;border:0;border-radius:22px;padding:10px 15px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#0b7a3b,#12a653);color:#fff;padding:28px 16px}
+.heroIn{max-width:1100px;margin:auto}.hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0 0 16px}
+.search{width:100%;padding:14px 16px;border:0;border-radius:12px;font-size:16px;outline:none}
+.wrap{max-width:1100px;margin:auto;padding:18px 16px}
+.cats{display:flex;gap:9px;overflow:auto;padding-bottom:12px}.cat{border:1px solid #ddd;background:#fff;border-radius:20px;padding:9px 14px;white-space:nowrap;cursor:pointer}.cat.active{background:#0b7a3b;color:#fff;border-color:#0b7a3b}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;padding:12px;box-shadow:0 1px 5px #0001}.pic{height:105px;border-radius:10px;background:#f0f3f1;display:flex;align-items:center;justify-content:center;font-size:52px}.name{font-weight:700;margin:10px 0 4px}.unit{font-size:12px;color:#777}.price{font-weight:800;margin:7px 0 10px}
+.add{width:100%;border:1px solid #0b7a3b;color:#0b7a3b;background:#fff;border-radius:9px;padding:9px;font-weight:700;cursor:pointer}.qty{display:flex;justify-content:space-between;align-items:center;border:1px solid #0b7a3b;border-radius:9px;overflow:hidden}.qty button{width:38px;height:34px;border:0;background:#eaf7ef;color:#0b7a3b;font-size:20px;font-weight:700}.qty span{font-weight:700}
+.cart{position:fixed;right:15px;bottom:15px;background:#fff;width:min(420px,calc(100% - 30px));max-height:80vh;overflow:auto;border-radius:16px;box-shadow:0 8px 35px #0003;padding:18px;z-index:20;display:none}.cart.show{display:block}
+.cart h2{margin:0 0 12px}.item{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #eee;padding:9px 0}.form input,.form textarea,.form select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;font-size:14px}.form textarea{min-height:70px;resize:vertical}.total{font-size:20px;font-weight:800;margin:14px 0}.wa{width:100%;background:#25d366;color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:800;cursor:pointer}.close{float:right;border:0;background:#eee;border-radius:50%;width:30px;height:30px;cursor:pointer}
+footer{text-align:center;padding:30px 16px;color:#666;font-size:13px}
+@media(max-width:450px){.grid{grid-template-columns:repeat(2,1fr)}.pic{height:90px;font-size:44px}.hero h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="logo">🛒 Pandey Store</div><div class="tag">Daily needs • Home Delivery</div></div><button class="cartBtn" onclick="openCart()">🛒 Cart <span id="count">0</span></button></div></header>
+<section class="hero"><div class="heroIn"><h1>Ghar ka saman, ghar par 🏠</h1><p>Apna saman select karein aur WhatsApp par order bhejein.</p><input id="search" class="search" placeholder="🔎 Search: rice, oil, potato..." oninput="render()"></div></section>
+<main class="wrap"><div id="cats" class="cats"></div><div id="grid" class="grid"></div></main>
+<div id="cart" class="cart"><button class="close" onclick="closeCart()">✕</button><h2>🛒 Your Order</h2><div id="items"></div><div class="total">Total: ₹<span id="total">0</span></div>
+<div class="form"><input id="customer" placeholder="Your Name *"><input id="phone" placeholder="Mobile Number *" inputmode="numeric"><textarea id="address" placeholder="Delivery Address *"></textarea><input id="landmark" placeholder="Landmark (optional)"><select id="payment"><option>Cash on Delivery</option><option>UPI</option></select></div>
+<button class="wa" onclick="sendWhatsApp()">🟢 Place Order on WhatsApp</button></div>
+<footer>© Pandey Store • Home Delivery<br>Replace the WhatsApp number in the code before publishing.</footer>
+<script>
+const WHATSAPP="919957142330"; // <-- CHANGE THIS to your WhatsApp number, e.g. 919876543210
+const products=[
+["Rice","Rice","🍚",40,"1 kg"],["Atta","Grocery","🌾",50,"1 kg"],["Sugar","Grocery","🧂",53,"1 kg"],["Mustard Oil","Grocery","🫗",130,"1 L"],["Toor Dal","Grocery","🫘",110,"1 kg"],["Moong Dal","Grocery","🫘",115,"1 kg"],["Masur Dal","Grocery","🫘",99,"1 kg"],["Soya Bean","Grocery","🫘",250,"1 kg"],["Salt","Grocery","🧂",12,"1 kg"],["Milk","Dairy","🥛",20,"500 ml"],["Egg","Dairy","🥚",7.5,"1 pc"],["Onion","Vegetables","🧅",35,"1 kg"],["Potato","Vegetables","🥔",20,"1 kg"],["Tomato","Vegetables","🍅",40,"1 kg"],["Tea","Grocery","🍵",120,"250 g"],["Biscuits","Snacks","🍪",10,"1 pack"],["Soap","Household","🧼",35,"1 pc"],["Detergent","Household","🧺",60,"500 g"]
+];
+let cart={}; let active="All";
+const cats=["All",...new Set(products.map(p=>p[1]))];
+function money(n){return Number(n).toFixed(n%1?2:0)}
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c===active?'active':''}" onclick="active='${c}';render()">${c}</button>`).join("")}
+function render(){renderCats();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(active==="All"||p[1]===active)&&p[0].toLowerCase().includes(q));document.getElementById("grid").innerHTML=list.map((p,i)=>{let ix=products.indexOf(p),n=cart[ix]||0;return `<div class="card"><div class="pic">${p[2]}</div><div class="name">${p[0]}</div><div class="unit">${p[4]}</div><div class="price">₹${money(p[3])}</div>${n?`<div class="qty"><button onclick="change(${ix},-1)">−</button><span>${n}</span><button onclick="change(${ix},1)">+</button></div>`:`<button class="add" onclick="change(${ix},1)">ADD</button>`}</div>`}).join("");updateCount()}
+function change(ix,d){cart[ix]=(cart[ix]||0)+d;if(cart[ix]<=0)delete cart[ix];render()}
+function updateCount(){let n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("count").textContent=n}
+function openCart(){document.getElementById("cart").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cart").classList.remove("show")}
+function renderCart(){let keys=Object.keys(cart);let total=0;document.getElementById("items").innerHTML=keys.length?keys.map(ix=>{let p=products[ix],n=cart[ix],sub=p[3]*n;total+=sub;return `<div class="item"><div>${p[2]} <b>${p[0]}</b><br><small>${n} × ₹${money(p[3])}</small></div><b>₹${money(sub)}</b></div>`}).join(""):"<p>Your cart is empty. Add products first.</p>";document.getElementById("total").textContent=money(total)}
+function sendWhatsApp(){if(!Object.keys(cart).length)return alert("Please add products to cart.");let name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim(),land=document.getElementById("landmark").value.trim(),pay=document.getElementById("payment").value;if(!name||!phone||!address)return alert("Please fill Name, Mobile Number and Address.");let total=0;let lines=Object.keys(cart).map(ix=>{let p=products[ix],n=cart[ix],s=p[3]*n;total+=s;return `• ${p[0]} — ${n} ${p[4]} — ₹${money(s)}`});let msg=`🛒 *NEW ORDER - PANDEY STORE*%0A%0A👤 Name: ${name}%0A📱 Mobile: ${phone}%0A📍 Address: ${address}%0A${land?`🏠 Landmark: ${land}%0A`:``}💳 Payment: ${pay}%0A%0A*Items:*%0A${lines.join("%0A")}%0A%0A💰 *TOTAL: ₹${money(total)}*%0A%0APlease confirm my order.`;window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,"_blank")}
+render();
+</script>
+</body>
+</html>

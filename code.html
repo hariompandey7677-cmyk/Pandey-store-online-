@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Pandey Store - Quick Commerce</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .active-nav-item {
+            transform: scale(0.9);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#dbc900",
+                      "surface-container": "#f0eded",
+                      "outline-variant": "#cdc7ab",
+                      "error": "#ba1a1a",
+                      "tertiary-container": "#e0e0e0",
+                      "on-secondary-fixed": "#022100",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#1f1c00",
+                      "inverse-surface": "#313030",
+                      "surface": "#fcf9f8",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#6e6400",
+                      "on-tertiary-container": "#636363",
+                      "surface-container-highest": "#e5e2e1",
+                      "primary": "#695f00",
+                      "on-secondary-fixed-variant": "#0a5300",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#61e146",
+                      "surface-tint": "#695f00",
+                      "outline": "#7c785f",
+                      "secondary-fixed": "#7efe5f",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed-variant": "#4f4800",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary-container": "#127300",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#1c1b1b",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "secondary-container": "#7bfb5d",
+                      "primary-fixed": "#f9e516",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-background": "#1c1b1b",
+                      "secondary": "#116e00",
+                      "surface-variant": "#e5e2e1",
+                      "surface-container-high": "#eae7e7",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#fcf9f8",
+                      "inverse-on-surface": "#f3f0ef",
+                      "on-surface-variant": "#4a4732",
+                      "tertiary": "#5e5e5e",
+                      "primary-fixed-dim": "#dbc900",
+                      "primary-container": "#f7e312",
+                      "background": "#fcf9f8"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "gutter-product": "8px",
+                      "stack-sm": "4px",
+                      "section-gap": "24px",
+                      "container-margin": "16px",
+                      "stack-md": "12px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "price-display": ["Inter"],
+                      "title-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "label-caps": ["11px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "price-display": ["16px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "title-md": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "30px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+      </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-container">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 backdrop-blur-md bg-surface/80 dark:bg-surface-dim/80 shadow-sm flex justify-between items-center px-container-margin h-14 w-full">
+<div class="flex flex-col">
+<span class="text-label-caps font-label-caps text-secondary uppercase">Delivery in 10 mins</span>
+<div class="flex items-center gap-1">
+<span class="text-title-md font-title-md text-primary dark:text-primary-fixed uppercase tracking-wider">Pandey Store</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">keyboard_arrow_down</span>
+</div>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high dark:hover:bg-inverse-surface active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-14 pb-24">
+<!-- Search Bar Section -->
+<div class="px-container-margin py-stack-md sticky top-14 z-40 bg-background">
+<div class="relative flex items-center group">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-12 pl-12 pr-4 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 text-body-md font-body-md placeholder:text-on-surface-variant" placeholder="Search 'bread', 'milk', 'eggs'" type="text"/>
+</div>
+</div>
+<!-- Hero Carousel Banner -->
+<section class="px-container-margin mb-section-gap">
+<div class="relative w-full aspect-[21/9] rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A vibrant, cinematic high-angle shot of a fresh grocery delivery kit arranged on a minimalist white countertop. Bright yellow and green color accents dominate the scene, reflecting a modern corporate retail aesthetic. Soft daylight illuminates organic vegetables, bread, and milk cartons, evoking a sense of freshness and 10-minute delivery speed. The overall mood is optimistic, clean, and highly professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTYkQzgctdx96NZz3O1iknv0MIUf0J0QJwHs8JxsTy12Rmlslpmo901mVTogL9ArKVsTJNhStz2c67g1RVeLZbUETKSMbAUpZzASUjQbwS0ibW34yznVDzVBYe-g3k-YCKDVBc-9yjWEaPHZM3zucqnL2r_hfkfy5COYS_DadyqOjvBfQnqqLoL6LS6D6siyGzA9jGdTsPHmjXS5CEE2N8s-tqkdHDKu4I4JRY_vjj_zItw-jxRYRzjr98rxx5TV6jYfEtNWesK70"/>
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent flex flex-col justify-center px-6">
+<span class="text-primary-fixed font-label-caps text-label-caps mb-1 uppercase">Limited Offer</span>
+<h2 class="text-white font-headline-lg-mobile text-headline-lg-mobile max-w-[200px]">Pandey Store - 50% Off on First Order</h2>
+<button class="mt-stack-md w-fit px-6 py-2 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-full active:scale-95 transition-transform">SHOP NOW</button>
+</div>
+</div>
+</section>
+<!-- Categories Circle Grid -->
+<section class="px-container-margin mb-section-gap overflow-x-auto hide-scrollbar">
+<div class="flex gap-stack-md min-w-max">
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">nutrition</span>
+</div>
+<span class="text-label-caps font-label-caps text-center max-w-[64px]">Fruits &amp; Veg</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">breakfast_dining</span>
+</div>
+<span class="text-label-caps font-label-caps text-center max-w-[64px]">Dairy &amp; Breakfast</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">icecream</span>
+</div>
+<span class="text-label-caps font-label-caps text-center max-w-[64px]">Munchies</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">local_bar</span>
+</div>
+<span class="text-label-caps font-label-caps text-center max-w-[64px]">Drinks</span>
+</div>
+<div class="flex flex-col items-center gap-2 group cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">soap</span>
+</div>
+<span class="text-label-caps font-label-caps text-center max-w-[64px]">Bath &amp; Body</span>
+</div>
+</div>
+</section>
+<!-- Bestsellers Section -->
+<section class="mb-section-gap">
+<div class="px-container-margin flex justify-between items-end mb-stack-md">
+<h3 class="text-title-md font-title-md">Bestsellers</h3>
+<button class="text-primary font-label-caps text-label-caps">SEE ALL</button>
+</div>
+<div class="flex gap-gutter-product overflow-x-auto px-container-margin hide-scrollbar">
+<!-- Product Card 1 -->
+<div class="min-w-[150px] bg-surface rounded-xl border border-surface-container-highest p-2 flex flex-col gap-2 shadow-sm">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A studio-lit close-up of a perfectly ripe, organic avocado sliced in half on a clean white surface. The lighting is high-key and crisp, emphasizing the creamy green texture and professional retail quality. The background is a soft neutral grey, following a modern, high-contrast commerce aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC000R3aIo7XtCCwniSIUW5BowXcJiW_5QFm7jZVxOqEe7VMJYkA3f0xTCBtBw07ZgHgrvbwHWLOqP-iKcuVtChPnB5SfQx5ksIDBM1tmBPATd1xNMZ08jws4NCtK0Dr5ce6qDUEFw97RdBxdE7XWmkFDKWmbh4FuNyeT0CXFWKiwXLtc74hH2V9rXtXzUcBAOrM8g8wMjZfv8KBHFg5zGng7WDMxzkzEaUZzJiEggov2Kfgv7sFsjXkcXvHmwLMZfZHgrlR6oi304"/>
+<div class="absolute top-1 left-1 bg-primary-container/90 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">schedule</span> 8 MINS
+                        </div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h4 class="text-body-md font-body-md line-clamp-1">Organic Avocados</h4>
+<span class="text-body-sm font-body-sm text-on-surface-variant">2 units</span>
+</div>
+<div class="mt-auto flex justify-between items-center pt-2">
+<div class="flex flex-col">
+<span class="text-price-display font-price-display">₹149</span>
+<span class="text-[10px] line-through text-on-surface-variant">₹199</span>
+</div>
+<button class="px-4 py-1.5 border border-secondary text-secondary rounded-lg text-label-caps font-label-caps hover:bg-secondary/5 transition-colors" onclick="handleAddToCart(this)">ADD</button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="min-w-[150px] bg-surface rounded-xl border border-surface-container-highest p-2 flex flex-col gap-2 shadow-sm">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="High-resolution commercial photography of a pristine glass bottle of fresh farm milk standing on a marble countertop. The background is slightly blurred showing a bright, airy kitchen. The lighting is soft and inviting, highlighting the purity and freshness of the product, consistent with a premium quick-commerce grocery brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGur7ZSVoxOflVxhXeUHMBcEq33YqQpwz9XqnaaGFn_yasm9M4J_H1dst3t0_fUhqJwnLP7Ho2iHYE32IzIXSytV-9kvpYPjGdZpibh43LKP8BOvkmMRy9rM2qiJwz707ipE4zsq4LxIJQDdvil0f3rrBSnanHq_y2qywwemvwj0G62DYrgYW9Q1z6E1vcrgIndcFx_0hGfj8X2aL_CrbdYJnSqif7JYTCofFPm3yXuxkgYI1r1uPWnHJ_aeWROpB9FDHmuOU7S00"/>
+<div class="absolute top-1 left-1 bg-primary-container/90 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">schedule</span> 10 MINS
+                        </div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h4 class="text-body-md font-body-md line-clamp-1">Farm Fresh Milk</h4>
+<span class="text-body-sm font-body-sm text-on-surface-variant">1L</span>
+</div>
+<div class="mt-auto flex justify-between items-center pt-2">
+<div class="flex flex-col">
+<span class="text-price-display font-price-display">₹68</span>
+<span class="text-[10px] line-through text-on-surface-variant">₹75</span>
+</div>
+<button class="px-4 py-1.5 border border-secondary text-secondary rounded-lg text-label-caps font-label-caps hover:bg-secondary/5 transition-colors" onclick="handleAddToCart(this)">ADD</button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="min-w-[150px] bg-surface rounded-xl border border-surface-container-highest p-2 flex flex-col gap-2 shadow-sm">
+<div class="relative aspect-square rounded-lg overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A vibrant still life of freshly harvested red tomatoes with green stems, presented in a wooden basket. The scene is bathed in warm, natural light, emphasizing the vivid reds and organic textures. This image embodies the 'fresh from farm' promise of a modern grocery store, with professional color grading and high visual clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv133rTttLLTv_roM1lKAIv6spfwgnFxj1ExY4QdgmvA8_KK0a0v2SbUNa8qHpRDSnGjVd8LwcyC3nFfmUucTehICpPuRyDFyUzpqXZmeBSNNCUnFFviHM6PWVNb_u0z0mj2DyP_Jf8QT8IY94pZf-lPLdUbZ3ITKuOTAQg7JMV2dWkfvG7HiYc4AXF-CS7bRuTjQn9hVYKZYvzic_qI9rZ6IoWqG9xBGI9hh3-iYrEkuF9bXuEm99CnDXuCWfXhxyPYb9YZXzvm8"/>
+<div class="absolute top-1 left-1 bg-primary-container/90 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">schedule</span> 12 MINS
+                        </div>
+</div>
+<div class="flex flex-col gap-0.5">
+<h4 class="text-body-md font-body-md line-clamp-1">Hybrid Tomatoes</h4>
+<span class="text-body-sm font-body-sm text-on-surface-variant">500g</span>
+</div>
+<div class="mt-auto flex justify-between items-center pt-2">
+<div class="flex flex-col">
+<span class="text-price-display font-price-display">₹24</span>
+<span class="text-[10px] line-through text-on-surface-variant">₹40</span>
+</div>
+<button class="px-4 py-1.5 border border-secondary text-secondary rounded-lg text-label-caps font-label-caps hover:bg-secondary/5 transition-colors" onclick="handleAddToCart(this)">ADD</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Fresh From Farm Section -->
+<section class="mb-section-gap">
+<div class="px-container-margin flex justify-between items-end mb-stack-md">
+<h3 class="text-title-md font-title-md">Fresh from Farm</h3>
+<button class="text-primary font-label-caps text-label-caps">SEE ALL</button>
+</div>
+<div class="grid grid-cols-2 gap-gutter-product px-container-margin">
+<!-- Product Card Grid 1 -->
+<div class="bg-surface rounded-xl border border-surface-container-highest p-2 flex flex-col gap-2 shadow-sm">
+<div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="A professional product shot of crisp green broccoli florets arranged on a white stone background. Bright, even studio lighting eliminates harsh shadows, highlighting the intricate texture of the vegetable. The palette is dominated by vibrant greens and clean whites, reflecting a corporate retail focus on freshness and quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJRuF9Bb276iQKDV80hX_mO86Azdwg3x1xkCU7BL3yMdo-UB-_K33Js9hwc9JhDahIo2QV7GshNohMqBQn3i4ns22B-WQ4HUJpzJjZ3tqLZeLj31EwFAf4I6YHk6OqkV6kh5agA_VR9-E9bGC25vbWjWWjr_1l9tXcEG5mu-jucjII6d4sXe2vpTgdi2EQV9XGbRNoDi0RABoBJlkOTZaLlEHvJeFoGZB2AaHKQ7FkHU52COH2e1hDq0dL0sgLVYD3QYORjjVtQQA"/>
+</div>
+<div class="flex flex-col gap-0.5">
+<h4 class="text-body-md font-body-md">Fresh Broccoli</h4>
+<span class="text-body-sm font-body-sm text-on-surface-variant">250g</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-price-display font-price-display">₹45</span>
+<button class="px-4 py-1.5 border border-secondary text-secondary rounded-lg text-label-caps font-label-caps hover:bg-secondary/5 transition-colors" onclick="handleAddToCart(this)">ADD</button>
+</div>
+</div>
+<!-- Product Card Grid 2 -->
+<div class="bg-surface rounded-xl border border-surface-container-highest p-2 flex flex-col gap-2 shadow-sm">
+<div class="relative aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-low">
+<img class="w-full h-full object-cover" data-alt="Close-up of clean, washed baby potatoes in a rustic ceramic bowl. The lighting is warm and organic, suggesting a morning farm setting. Professional grade photography captures every detail of the skin texture, appealing to quality-conscious grocery shoppers. The style is modern, minimalist, and fresh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh7-_AF4zOZtsWszkdKuYqZBL6cqHpod0mQtAvcWrWGcm2Ih00Qg7_rm0hcTdJck5H6W_Pn5uIvkMd2a0CgS-pCWHn3fFxdDuqy2ESrBmghOS8M7H74ph6itnnyo67x9GVC_dRbh9C5pOUOFQMfVd1hPpgn4MI_BzlPn5tBBxnl1RZm7NESx7b6DrenwFiufaoL60TfiLid_3kgGsIgzbfUrVtI8clfX963QfG65LbwVvG1YeTjC5NPVOBI8bypDamiKShx3mPBTw"/>
+</div>
+<div class="flex flex-col gap-0.5">
+<h4 class="text-body-md font-body-md">Baby Potatoes</h4>
+<span class="text-body-sm font-body-sm text-on-surface-variant">1kg</span>
+</div>
+<div class="flex justify-between items-center pt-1">
+<span class="text-price-display font-price-display">₹38</span>
+<button class="px-4 py-1.5 border border-secondary text-secondary rounded-lg text-label-caps font-label-caps hover:bg-secondary/5 transition-colors" onclick="handleAddToCart(this)">ADD</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-2 pb-safe bg-surface dark:bg-surface-dim z-50 rounded-t-xl border-t border-outline-variant/30 dark:border-outline/20 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-secondary dark:text-secondary-fixed-dim font-bold scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-caps font-label-caps">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-fixed-variant hover:opacity-80" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-label-caps font-label-caps">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-fixed-variant hover:opacity-80" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-label-caps font-label-caps">Categories</span>
+</a>
+<a class="relative flex flex-col items-center justify-center text-on-tertiary-container dark:text-on-tertiary-fixed-variant hover:opacity-80" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-label-caps font-label-caps">Cart</span>
+<div class="hidden absolute -top-1 -right-2 bg-error text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full" id="cart-badge">1</div>
+</a>
+</nav>
+<!-- Interactive FAB (Only appears when items in cart) -->
+<div class="hidden fixed bottom-20 left-container-margin right-container-margin z-40" id="checkout-fab">
+<button class="w-full h-14 bg-primary-container text-on-primary-container flex justify-between items-center px-6 rounded-xl shadow-lg active:scale-[0.98] transition-transform">
+<div class="flex flex-col items-start">
+<span class="text-[10px] font-bold uppercase tracking-wide">1 ITEM</span>
+<span class="text-body-md font-bold">₹149</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-title-md font-bold">View Cart</span>
+<span class="material-symbols-outlined">chevron_right</span>
+</div>
+</button>
+</div>
+<script>
+        let cartCount = 0;
+        
+        function handleAddToCart(btn) {
+            if (btn.innerText === 'ADD') {
+                cartCount++;
+                updateCartUI(true);
+                
+                // Transform into stepper
+                const parent = btn.parentElement;
+                btn.remove();
+                
+                const stepper = document.createElement('div');
+                stepper.className = 'flex items-center bg-secondary text-white rounded-lg px-2 py-1 gap-3';
+                stepper.innerHTML = `
+                    <button class="material-symbols-outlined text-[18px] active:scale-75 transition-transform">remove</button>
+                    <span class="text-body-md font-bold">1</span>
+                    <button class="material-symbols-outlined text-[18px] active:scale-75 transition-transform">add</button>
+                `;
+                parent.appendChild(stepper);
+            }
+        }
+
+        function updateCartUI(show) {
+            const badge = document.getElementById('cart-badge');
+            const fab = document.getElementById('checkout-fab');
+            
+            if (show) {
+                badge.classList.remove('hidden');
+                fab.classList.remove('hidden');
+                badge.innerText = cartCount;
+            }
+        }
+
+        // Simple scroll reveal for sticky header logic
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            const header = document.querySelector('header');
+            
+            if (currentScroll <= 0) {
+                header.classList.remove('shadow-md');
+            } else {
+                header.classList.add('shadow-md');
+            }
+            lastScroll = currentScroll;
+        });
+    </script>
+</body></html>
